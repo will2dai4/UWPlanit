@@ -8,9 +8,9 @@ A modern, interactive web application for University of Waterloo students to vis
 
 <div align="center">
 
-[![Next.js](https://img.shields.io/badge/Next.js-14-black?logo=next.js&logoColor=white)](https://nextjs.org/)
-[![TypeScript](https://img.shields.io/badge/TypeScript-5.3-blue?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
-[![React](https://img.shields.io/badge/React-18.2-61DAFB?logo=react&logoColor=white)](https://react.dev/)
+[![Next.js](https://img.shields.io/badge/Next.js-16-black?logo=next.js&logoColor=white)](https://nextjs.org/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5.9-blue?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+[![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=white)](https://react.dev/)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-3.4-38B2AC?logo=tailwind-css&logoColor=white)](https://tailwindcss.com/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](https://opensource.org/licenses/MIT)
 
@@ -19,7 +19,7 @@ A modern, interactive web application for University of Waterloo students to vis
 ## Features
 
 ### Interactive Course Graph
-- **Force-directed graph visualization** powered by D3.js and Visx
+- **Force-directed graph visualization** powered by Visx
 - Visual representation of course dependencies (prerequisites, corequisites, antirequisites)
 - Department filtering with fuzzy search (Fuse.js)
 - Smooth animations and transitions with Framer Motion
@@ -57,12 +57,12 @@ A modern, interactive web application for University of Waterloo students to vis
 ## Tech Stack
 
 ### Frontend
-- **Framework:** Next.js 14 (App Router) with React Server Components
-- **Language:** TypeScript 5.3
+- **Framework:** Next.js 16 (App Router) with React Server Components
+- **Language:** TypeScript 5.9
 - **Styling:** Tailwind CSS with custom design tokens
 - **UI Components:** Radix UI, Shadcn UI
 - **Animations:** Framer Motion
-- **State Management:** Zustand, TanStack Query (React Query)
+- **State Management:** TanStack Query (React Query)
 
 ### Backend & API
 - **API Layer:** tRPC for end-to-end type safety
@@ -71,26 +71,25 @@ A modern, interactive web application for University of Waterloo students to vis
 - **ORM:** Supabase JS Client
 
 ### Visualization & Search
-- **Graph Rendering:** Force Graph, D3.js, Visx
+- **Graph Rendering:** Visx
 - **Search:** Fuse.js (fuzzy search)
-- **Graph Library:** Graphology
 
 ### PWA & Performance
-- **PWA:** @ducanh2912/next-pwa
+- **PWA:** Serwist
 - **Optimization:** Dynamic imports, code splitting, lazy loading
 
 ### Development Tools
 - **Linting:** ESLint with TypeScript support
 - **Formatting:** Prettier
 - **Package Manager:** npm
-- **Build Tool:** Next.js with Turbopack
+- **Build Tool:** Next.js (Turbopack in development, webpack for production builds)
 
 ## Getting Started
 
 ### Prerequisites
 
 Before you begin, ensure you have the following installed:
-- **Node.js** 18+ and npm
+- **Node.js** 20.9+ and npm
 - **Git** for version control
 
 You'll also need accounts for:
@@ -367,7 +366,7 @@ Make sure to:
 1. Set all required environment variables
 2. Configure build command: `npm run build`
 3. Configure start command: `npm start`
-4. Set Node.js version to 18+
+4. Set Node.js version to 20.9+
 5. Configure proper security headers (see `vercel.json` for reference)
 
 ## Security Best Practices
@@ -408,8 +407,6 @@ This project is licensed under the **MIT License** - see the [LICENSE](LICENSE) 
 - **[Tailwind CSS](https://tailwindcss.com/)** for the utility-first CSS framework
 - **[Radix UI](https://www.radix-ui.com/)** for accessible component primitives
 - **[Shadcn UI](https://ui.shadcn.com/)** for beautiful component designs
-- **[Force Graph](https://github.com/vasturiano/force-graph)** for graph visualization
-- **[D3.js](https://d3js.org/)** for data visualization primitives
 - **[Fuse.js](https://fusejs.io/)** for fuzzy search functionality
 - **[Auth0](https://auth0.com/)** for authentication infrastructure
 - **[Supabase](https://supabase.com/)** for database and backend services

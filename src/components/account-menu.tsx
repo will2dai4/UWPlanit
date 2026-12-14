@@ -39,7 +39,6 @@ export function AccountMenu() {
           <Link href="/account">Account</Link>
         </DropdownMenuItem>
         <DropdownMenuItem asChild>
-          {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
           <a href="/api/auth/logout">Log out</a>
         </DropdownMenuItem>
       </DropdownMenuContent>

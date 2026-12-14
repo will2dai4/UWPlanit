@@ -1,17 +1,14 @@
-import { getSession } from "@auth0/nextjs-auth0";
+import { getServerSession } from "@/lib/auth-server";
 import Image from "next/image";
+import Link from "next/link";
 import { redirect } from "next/navigation";
-import dynamicImport from "next/dynamic";
 import { supabaseAdmin } from "@/lib/supabase";
-
-const AccountProfileForm = dynamicImport(() => import("@/components/account-profile-form"), {
-  ssr: false,
-});
+import { ProfileFormLoader } from "./profile-form-loader";
 
 export const dynamic = "force-dynamic";
 
 export default async function AccountPage() {
-  const session = await getSession();
+  const session = await getServerSession();
   if (!session || !session.user) {
     redirect("/auth");
   }
@@ -29,12 +26,12 @@ export default async function AccountPage() {
     <main className="container mx-auto max-w-3xl px-6 py-12">
       <div className="mb-8 flex items-center justify-between">
         <h1 className="text-3xl font-bold">My Account</h1>
-        <a
+        <Link
           href="/"
           className="text-sm text-slate-600 hover:text-slate-900 underline-offset-4 hover:underline"
         >
           ← Back to Home
-        </a>
+        </Link>
       </div>
 
       <section className="mb-12 rounded-lg border bg-white p-6 shadow-sm">
@@ -57,7 +54,7 @@ export default async function AccountPage() {
         </div>
 
         {/* editable profile form */}
-        <AccountProfileForm
+        <ProfileFormLoader
           initialName={profile?.name ?? user.name ?? ""}
           initialProgram={profile?.program ?? ""}
           initialTerm={profile?.current_term ?? ""}
