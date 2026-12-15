@@ -2,7 +2,9 @@
 
 import { use } from "react";
 import { trpc } from "@/lib/trpc";
+import { formatTermCode } from "@/lib/terms";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import type { Course } from "@/types/course";
@@ -38,7 +40,10 @@ export default function CoursePage({ params }: CoursePageProps) {
     <div className="container mx-auto py-8">
       <div className="max-w-4xl mx-auto">
         <div className="mb-8">
-          <h1 className="text-4xl font-bold mb-2">{course.code}</h1>
+          <h1 className="flex items-center gap-3 text-4xl font-bold mb-2">
+            {course.code}
+            {course.archived && <Badge variant="secondary">Archived</Badge>}
+          </h1>
           <h2 className="text-2xl text-gray-600">{course.name}</h2>
         </div>
 
@@ -67,11 +72,22 @@ export default function CoursePage({ params }: CoursePageProps) {
                 </div>
                 <div>
                   <h3 className="font-semibold mb-1">Terms Offered</h3>
-                  <p className="text-gray-600">{course.terms?.join(", ") || "N/A"}</p>
+                  <p className="text-gray-600">{course.terms?.map(formatTermCode).join(", ") || "N/A"}</p>
                 </div>
               </div>
             </CardContent>
           </Card>
+
+          {course.requirements_text && (
+            <Card>
+              <CardHeader>
+                <CardTitle>Requirements</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <p className="text-gray-600">{course.requirements_text}</p>
+              </CardContent>
+            </Card>
+          )}
 
           {prerequisites.length > 0 && (
             <Card>

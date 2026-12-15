@@ -1,6 +1,8 @@
 "use client";
 
 import { Course } from "@/types/course";
+import { formatTermCode } from "@/lib/terms";
+import { formatCourseId } from "@/lib/utils";
 import { getCourseById, getAllCourses } from "@/lib/courses";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -56,7 +58,10 @@ export function CourseDrawer({ course, onClose, onAddToPlan: _onAddToPlan }: Cou
         <>
           <div className="flex items-center justify-between px-5 py-4 border-b">
             <div className="flex flex-col">
-              <span className="text-lg font-semibold">{course.code}</span>
+              <span className="flex items-center gap-2 text-lg font-semibold">
+                {course.code}
+                {course.archived && <Badge variant="secondary">Archived</Badge>}
+              </span>
               <span className="text-sm text-gray-600 max-w-[280px] truncate">{course.name}</span>
             </div>
             <Button variant="ghost" size="icon" onClick={onClose}>
@@ -111,6 +116,20 @@ export function CourseDrawer({ course, onClose, onAddToPlan: _onAddToPlan }: Cou
                   <h4 className="font-semibold mb-1">Units</h4>
                   <p className="text-gray-600">{course.units}</p>
                 </div>
+
+                <div className="mt-4">
+                  <h4 className="font-semibold mb-1">Terms Offered</h4>
+                  <p className="text-gray-600">
+                    {course.terms?.map(formatTermCode).join(", ") || "N/A"}
+                  </p>
+                </div>
+
+                {course.requirements_text && (
+                  <div className="mt-4">
+                    <h4 className="font-semibold mb-1">Requirements</h4>
+                    <p className="text-gray-600">{course.requirements_text}</p>
+                  </div>
+                )}
               </CardContent>
             </Card>
 
@@ -151,7 +170,7 @@ export function CourseDrawer({ course, onClose, onAddToPlan: _onAddToPlan }: Cou
                         className="bg-red-600 hover:bg-red-700"
                         title={resolveCourseName(prereq)}
                       >
-                        {prereq}
+                        {formatCourseId(prereq)}
                       </Badge>
                     ))}
                   </div>
@@ -176,7 +195,7 @@ export function CourseDrawer({ course, onClose, onAddToPlan: _onAddToPlan }: Cou
                         className="bg-yellow-600 hover:bg-yellow-700 text-white"
                         title={resolveCourseName(coreq)}
                       >
-                        {coreq}
+                        {formatCourseId(coreq)}
                       </Badge>
                     ))}
                   </div>
@@ -202,7 +221,7 @@ export function CourseDrawer({ course, onClose, onAddToPlan: _onAddToPlan }: Cou
                         className="bg-gray-600 text-white hover:bg-gray-700"
                         title={resolveCourseName(antireq)}
                       >
-                        {antireq}
+                        {formatCourseId(antireq)}
                       </Badge>
                     ))}
                   </div>
@@ -211,7 +230,8 @@ export function CourseDrawer({ course, onClose, onAddToPlan: _onAddToPlan }: Cou
             )}
 
             {/* No Requirements */}
-            {(!course.prerequisites || course.prerequisites.length === 0) &&
+            {!course.requirements_text &&
+              (!course.prerequisites || course.prerequisites.length === 0) &&
               (!course.corequisites || course.corequisites.length === 0) &&
               (!course.antirequisites || course.antirequisites.length === 0) && (
                 <Card className="border-green-200 bg-green-50">

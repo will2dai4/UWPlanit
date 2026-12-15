@@ -235,7 +235,10 @@ export function CourseSearch({ courses, onSelect, onFiltersChange, showDepartmen
                   className="relative flex cursor-pointer select-none items-center px-2 py-2 text-sm outline-none hover:bg-gray-100 transition-colors"
                 >
                   <div className="flex flex-col">
-                    <span className="font-medium text-gray-900">{course.code}</span>
+                    <span className="flex items-center gap-2 font-medium text-gray-900">
+                      {course.code}
+                      {course.archived && <Badge variant="secondary">Archived</Badge>}
+                    </span>
                     <span className="text-sm text-gray-500 truncate">{course.name}</span>
                   </div>
                 </div>

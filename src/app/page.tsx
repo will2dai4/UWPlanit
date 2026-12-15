@@ -59,18 +59,21 @@ export default function Home() {
       const term = filters.search.trim().toLowerCase();
       const matchesSearch =
         !term || c.code.toLowerCase().includes(term) || c.name.toLowerCase().includes(term);
-      return matchesDept && matchesSearch;
+      return !c.archived && matchesDept && matchesSearch;
     });
   }, [courses, filters]);
 
+  // Archived courses can be opened from search but never appear in the graph
+  const graphSelection = selectedCourse?.archived ? null : selectedCourse;
+
   // Ensure the currently selected course remains visible even if filtered out.
   const graphCourses = useMemo(() => {
-    const combined = selectedCourse ? [...filteredCourses, selectedCourse] : filteredCourses;
+    const combined = graphSelection ? [...filteredCourses, graphSelection] : filteredCourses;
     // De-duplicate by id to avoid phantom duplicates after filter toggles.
     const uniqueMap = new Map<string, Course>();
     combined.forEach((c) => uniqueMap.set(c.id, c));
     return Array.from(uniqueMap.values());
-  }, [filteredCourses, selectedCourse]);
+  }, [filteredCourses, graphSelection]);
 
   // Load courses from database via tRPC
   const { data: allCourses = [], isLoading: coursesLoading } = trpc.course.getAll.useQuery();
@@ -199,7 +202,7 @@ export default function Home() {
         <div className="flex-1 relative">
           <CourseGraph
             courses={graphCourses}
-            selectedCourse={selectedCourse}
+            selectedCourse={graphSelection}
             onSelectCourse={handleSelectCourse}
           />
 

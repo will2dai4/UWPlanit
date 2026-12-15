@@ -1,3 +1,5 @@
+import type { RequirementNode } from "@/types/course"
+
 export type Json =
   | string
   | number
@@ -42,6 +44,7 @@ export type Database = {
       courses: {
         Row: {
           antirequisites: string[] | null
+          archived: boolean
           code: string
           corequisites: string[] | null
           created_at: string | null
@@ -50,12 +53,15 @@ export type Database = {
           id: string
           level: number | null
           name: string
+          prerequisite_tree: RequirementNode | null
           prerequisites: string[] | null
+          requirements_text: string | null
           terms: string[] | null
           units: number | null
         }
         Insert: {
           antirequisites?: string[] | null
+          archived?: boolean
           code: string
           corequisites?: string[] | null
           created_at?: string | null
@@ -64,12 +70,15 @@ export type Database = {
           id: string
           level?: number | null
           name: string
+          prerequisite_tree?: RequirementNode | null
           prerequisites?: string[] | null
+          requirements_text?: string | null
           terms?: string[] | null
           units?: number | null
         }
         Update: {
           antirequisites?: string[] | null
+          archived?: boolean
           code?: string
           corequisites?: string[] | null
           created_at?: string | null
@@ -78,7 +87,9 @@ export type Database = {
           id?: string
           level?: number | null
           name?: string
+          prerequisite_tree?: RequirementNode | null
           prerequisites?: string[] | null
+          requirements_text?: string | null
           terms?: string[] | null
           units?: number | null
         }

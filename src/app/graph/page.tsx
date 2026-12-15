@@ -70,15 +70,18 @@ export default function GraphPage() {
     if (departments.length === 0) {
       return []; // No filters selected → show no courses
     }
-    return courses.filter((c) => departments.includes(c.department));
+    return courses.filter((c) => !c.archived && departments.includes(c.department));
   }, [courses, departments]);
 
+  // Archived courses can be opened from search but never appear in the graph
+  const graphSelection = selectedCourse?.archived ? null : selectedCourse;
+
   const graphCourses = useMemo(() => {
-    const combined = selectedCourse ? [...filteredCourses, selectedCourse] : filteredCourses;
+    const combined = graphSelection ? [...filteredCourses, graphSelection] : filteredCourses;
     const um = new Map<string, Course>();
     combined.forEach((c) => um.set(c.id, c));
     return Array.from(um.values());
-  }, [filteredCourses, selectedCourse]);
+  }, [filteredCourses, graphSelection]);
 
   const handleSelectCourse = (course: Course | null) => {
     startTransition(() => setSelectedCourse(course));
@@ -164,7 +167,7 @@ export default function GraphPage() {
         <div className="flex-1 relative">
           <CourseGraph
             courses={graphCourses}
-            selectedCourse={selectedCourse}
+            selectedCourse={graphSelection}
             onSelectCourse={handleSelectCourse}
           />
 

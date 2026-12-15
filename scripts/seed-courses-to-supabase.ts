@@ -19,8 +19,8 @@ import type { CourseData } from '../src/types/course';
 import { config } from 'dotenv';
 import { resolve } from 'path';
 
-// Load .env.local from project root
-config({ path: resolve(process.cwd(), '.env.local') });
+// Load env files from project root; .env.local wins over .env
+config({ path: [resolve(process.cwd(), '.env.local'), resolve(process.cwd(), '.env')] });
 
 // Validate required environment variables
 const requiredEnvVars = [
@@ -46,6 +46,31 @@ const supabase = createClient<Database>(
     }
   }
 );
+
+/** Flag courses in the database that UW no longer lists. Returns how many are archived. */
+async function archiveMissingCourses(currentIds: Set<string>): Promise<number> {
+  const missing: string[] = [];
+  const pageSize = 1000; // Supabase returns at most 1000 rows per request
+  for (let from = 0; ; from += pageSize) {
+    const { data, error } = await supabase
+      .from('courses')
+      .select('id')
+      .order('id')
+      .range(from, from + pageSize - 1);
+    if (error) throw error;
+    missing.push(...data.map((c) => c.id).filter((id) => !currentIds.has(id)));
+    if (data.length < pageSize) break;
+  }
+
+  for (let i = 0; i < missing.length; i += 100) {
+    const { error } = await supabase
+      .from('courses')
+      .update({ archived: true })
+      .in('id', missing.slice(i, i + 100));
+    if (error) throw error;
+  }
+  return missing.length;
+}
 
 async function seedCourses() {
   try {
@@ -84,16 +109,8 @@ async function seedCourses() {
         return;
       }
 
-      console.log('🗑️  Clearing existing courses...');
-      const { error: deleteError } = await supabase
-        .from('courses')
-        .delete()
-        .neq('id', ''); // Delete all records
-
-      if (deleteError) {
-        console.error('❌ Error clearing existing courses:', deleteError);
-        throw deleteError;
-      }
+      // Update in place. Deleting courses would cascade to plan_courses and wipe users' plans.
+      console.log('♻️  Updating existing courses...');
     }
 
     // Prepare courses data for insertion
@@ -104,11 +121,14 @@ async function seedCourses() {
       description: course.description || null,
       units: course.units || null,
       prerequisites: course.prerequisites || null,
+      prerequisite_tree: course.prerequisite_tree || null,
+      requirements_text: course.requirements_text || null,
       corequisites: course.corequisites || null,
       antirequisites: course.antirequisites || null,
       terms: course.terms || null,
       department: course.department,
-      level: course.level || null
+      level: course.level || null,
+      archived: false
     }));
 
     console.log('📝 Inserting courses into Supabase...');
@@ -125,7 +145,7 @@ async function seedCourses() {
 
       const { data, error } = await supabase
         .from('courses')
-        .insert(batch)
+        .upsert(batch, { onConflict: 'id' })
         .select('id');
 
       if (error) {
@@ -135,6 +155,12 @@ async function seedCourses() {
         insertedCount += data?.length || 0;
         console.log(`✅ Successfully inserted ${data?.length || 0} courses`);
       }
+    }
+
+    // Only archive after a clean run, so a failed batch can't leave things half updated
+    if (errorCount === 0) {
+      const archivedCount = await archiveMissingCourses(new Set(coursesToInsert.map((c) => c.id)));
+      console.log(`🗄️  Archived ${archivedCount} courses that UW no longer lists`);
     }
 
     // Verify the migration
