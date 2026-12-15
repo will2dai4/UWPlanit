@@ -1,26 +1,16 @@
-import { getSession } from "@auth0/nextjs-auth0";
+import { auth0 } from "@/lib/auth0";
 
 /**
- * Server-side session utility that safely handles Auth0 session fetching
- * without causing cookie warnings in server components
+ * Returns the current Auth0 session, or `null` when the user is signed out or
+ * Auth0 is not configured.
  */
 export async function getServerSession() {
-  // Check if Auth0 is configured
-  const isAuth0Configured = !!(
-    process.env.AUTH0_SECRET &&
-    process.env.AUTH0_ISSUER_BASE_URL &&
-    process.env.AUTH0_CLIENT_ID &&
-    process.env.AUTH0_CLIENT_SECRET
-  );
-
-  if (!isAuth0Configured) {
+  if (!auth0) {
     return null;
   }
 
   try {
-    // getSession() automatically handles cookies in App Router context
-    const session = await getSession();
-    return session;
+    return await auth0.getSession();
   } catch (error) {
     console.warn("Failed to get Auth0 session:", error);
     return null;

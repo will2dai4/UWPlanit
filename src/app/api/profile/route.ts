@@ -1,10 +1,10 @@
 import { NextResponse } from "next/server";
-import { getSession } from "@auth0/nextjs-auth0";
+import { getServerSession } from "@/lib/auth-server";
 import { supabaseAdmin } from "@/lib/supabase";
 
 export async function POST(req: Request) {
   try {
-    const session = await getSession();
+    const session = await getServerSession();
     if (!session?.user) {
       return NextResponse.json({ error: "Unauthenticated" }, { status: 401 });
     }

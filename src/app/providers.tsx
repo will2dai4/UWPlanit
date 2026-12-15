@@ -7,18 +7,18 @@ import { Toaster } from "@/components/ui/toaster";
 import { httpBatchLink } from "@trpc/client";
 import { trpc } from "@/lib/trpc";
 import superjson from "superjson";
-import { UserProvider } from "@auth0/nextjs-auth0/client";
-import type { UserProfile } from "@auth0/nextjs-auth0/client";
+import { Auth0Provider } from "@auth0/nextjs-auth0/client";
+import type { User } from "@auth0/nextjs-auth0/types";
 
 interface ProvidersProps {
   children: React.ReactNode;
   /**
    * When supplied, the user profile is used as the initial state for the
-   * Auth0 `UserProvider`. This disables the additional network request that
+   * Auth0 `Auth0Provider`. This disables the additional network request that
    * would normally run on mount, eliminating the visual delay before the
    * account avatar appears.
    */
-  initialUser?: UserProfile;
+  initialUser?: User;
 }
 
 export function Providers({ children, initialUser }: ProvidersProps) {
@@ -46,7 +46,7 @@ export function Providers({ children, initialUser }: ProvidersProps) {
   return (
     <trpc.Provider client={trpcClient} queryClient={queryClient}>
       <QueryClientProvider client={queryClient}>
-        <UserProvider user={initialUser ?? undefined}>
+        <Auth0Provider user={initialUser}>
           <ThemeProvider
             attribute="class"
             defaultTheme="system"
@@ -56,7 +56,7 @@ export function Providers({ children, initialUser }: ProvidersProps) {
             {children}
             <Toaster />
           </ThemeProvider>
-        </UserProvider>
+        </Auth0Provider>
       </QueryClientProvider>
     </trpc.Provider>
   );

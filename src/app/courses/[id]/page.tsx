@@ -1,5 +1,6 @@
 "use client";
 
+import { use } from "react";
 import { trpc } from "@/lib/trpc";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { notFound } from "next/navigation";
@@ -7,16 +8,17 @@ import Link from "next/link";
 import type { Course } from "@/types/course";
 
 interface CoursePageProps {
-  params: {
+  params: Promise<{
     id: string;
-  };
+  }>;
 }
 
 export default function CoursePage({ params }: CoursePageProps) {
-  const { data: course, isLoading: courseLoading } = trpc.course.getById.useQuery({ id: params.id });
-  const { data: prerequisites = [] as Course[] } = trpc.course.getPrerequisites.useQuery({ id: params.id });
-  const { data: corequisites = [] as Course[] } = trpc.course.getCorequisites.useQuery({ id: params.id });
-  const { data: antirequisites = [] as Course[] } = trpc.course.getAntirequisites.useQuery({ id: params.id });
+  const { id } = use(params);
+  const { data: course, isLoading: courseLoading } = trpc.course.getById.useQuery({ id });
+  const { data: prerequisites = [] as Course[] } = trpc.course.getPrerequisites.useQuery({ id });
+  const { data: corequisites = [] as Course[] } = trpc.course.getCorequisites.useQuery({ id });
+  const { data: antirequisites = [] as Course[] } = trpc.course.getAntirequisites.useQuery({ id });
 
   if (courseLoading) {
     return (
