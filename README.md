@@ -205,7 +205,11 @@ Stores the complete UW course catalog with:
 - Course code, name, and description
 - Department and subject classification
 - Prerequisites, corequisites, and antirequisites
-- Terms offered and other metadata
+- The original requirements text, plus a nested and/or form of the prerequisites
+- The 6 most recent terms each course was scheduled in, as UW term codes (`1269` = Fall 2026)
+
+To refresh it, set `UW_API_KEY` in `.env`, then run `npm run fetch:courses` and
+`npm run seed:courses -- --force`.
 
 ### `users`
 User profiles synced with Auth0:

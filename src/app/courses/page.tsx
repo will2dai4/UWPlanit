@@ -1,7 +1,9 @@
 "use client";
 
+import { formatCourseId } from "@/lib/utils";
 import { trpc } from "@/lib/trpc";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
 import {
   Select,
@@ -68,7 +70,10 @@ export default function CoursesPage() {
         {filteredCourses.map((course) => (
           <Card key={course.id} className="hover:shadow-lg transition-shadow">
             <CardHeader>
-              <CardTitle>{course.code}</CardTitle>
+              <CardTitle className="flex items-center gap-2">
+                {course.code}
+                {course.archived && <Badge variant="secondary">Archived</Badge>}
+              </CardTitle>
               <CardDescription>{course.name}</CardDescription>
             </CardHeader>
             <CardContent>
@@ -76,7 +81,7 @@ export default function CoursesPage() {
               {course.prerequisites && course.prerequisites.length > 0 && (
                 <p className="text-sm mt-2">
                   <span className="font-semibold">Prerequisites:</span>{" "}
-                  {course.prerequisites.join(", ")}
+                  {course.prerequisites.map(formatCourseId).join(", ")}
                 </p>
               )}
             </CardContent>

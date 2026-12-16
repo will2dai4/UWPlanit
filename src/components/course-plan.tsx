@@ -119,6 +119,7 @@ export function CoursePlan({ courses, onRemoveCourse }: CoursePlanProps) {
                             <Badge variant="outline" className="text-xs">
                               {course.department}
                             </Badge>
+                            {course.archived && <Badge variant="secondary">Archived</Badge>}
                           </div>
                           <p className="text-sm text-gray-600 truncate">{course.name}</p>
                           {((course.prerequisites && course.prerequisites.length > 0) || 
